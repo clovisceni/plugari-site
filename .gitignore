@@ -1,0 +1,5 @@
+.env*
+.openai/
+.wrangler/
+*.sqlite*
+node_modules/
