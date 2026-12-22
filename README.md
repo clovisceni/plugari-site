@@ -28,7 +28,7 @@ Abra [localhost:8080](http://localhost:8080). Não há etapa de compilação. Us
 ## Decisões técnicas
 
 - HTML, CSS e JavaScript sem framework. Cada demonstração tem sua própria página.
-- [config.js](dist/config.js) concentra as ofertas e o número comercial. Para uma cópia de estudo, deixe a variável `whatsapp` vazia.
+- [config.js](dist/config.js) concentra as ofertas e o campo de WhatsApp, vazio nesta demonstração. Para uma cópia de estudo, deixe a variável `whatsapp` vazia.
 - [script.js](dist/script.js) monta a interface das ofertas e codifica o texto do orçamento. O visitante pode revisar a mensagem antes de abrir o WhatsApp.
 - A pasta `dist` contém os arquivos estáticos. A publicação na Cloudflare é independente deste repositório.
 
