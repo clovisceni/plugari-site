@@ -10,7 +10,7 @@ const simbolos=[
 function icon(i){return '<span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+simbolos[i]+'"/></svg></span>'}
 document.querySelectorAll('#passos h3').forEach((el,i)=>el.insertAdjacentHTML('beforebegin',icon(i+4)))
 const $=s=>document.querySelector(s),dlg=$('dialog'),content=$('article')
-$('#plans').innerHTML=ofertas.map(([title,price,desc],i)=>'<div class="plan">'+icon(i)+'<h3>'+title+'</h3><p>'+desc+'</p><span>A partir de <b>R$ '+price.toLocaleString('pt-BR')+'</b></span><button data-q="'+i+'">Pedir orçamento ↗</button></div>').join('')
+$('#plans').innerHTML=ofertas.map(([title,price,desc],i)=>'<div class="plan">'+icon(ofertas[i][3])+'<h3>'+title+'</h3><p>'+desc+'</p><span>'+(i===2?'Promoção ':'A partir de ')+'<b>R$ '+price.toLocaleString('pt-BR',{minimumFractionDigits:i===2?2:0})+'</b></span><button data-q="'+i+'">Pedir orçamento ↗</button></div>').join('')
 function openBox(title,html){
  $('dialog strong').textContent=title
  content.innerHTML=html
@@ -27,9 +27,16 @@ function quote(i){
  t.oninput=()=>$('article a').href='https://wa.me/'+whatsapp+'?text='+encodeURIComponent(t.value)
  t.oninput()
 }
-function demo(i){
- const nome=['Brasa & Pão','MoveFit','Vértice Imobiliária','Orla • Óculos'][i]
- openBox(nome,'<div class="preview"><iframe title="'+nome+'"></iframe><button data-q="'+i+'">Quero um modelo assim ↗</button></div>')
- $('iframe').src=['brasa.html','movefit.html','vertice.html','orla.html'][i]
+
+const groups=['Todos',...new Set(modelos.map(x=>x[5]))]
+function filterGroup(group){
+ $('#segments').innerHTML=groups.map((n,i)=>'<button aria-pressed="'+(group===i)+'" data-group="'+i+'">'+n+'</button>').join('')
+ $('#projects').innerHTML=modelos.map(([name,type,url,plan,cls,category],i)=>group&&groups[group]!==category?'':'<button class="tile '+cls+'" data-demo="'+i+'"><span>'+name+'</span>'+type+' ↗</button>').join('')
 }
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-q'))quote(b.dataset.q);if(b.hasAttribute('data-demo'))demo(+b.dataset.demo)})
+filterGroup(0)
+function demo(i){
+ const [nome,,url,id]=modelos[i]
+ openBox(nome,'<div class="preview"><iframe title="'+nome+'"></iframe><div class="demoBar"><a target="_blank" rel="noopener" href="'+url+'">Tela cheia ↗</a><button data-q="'+id+'">Quero um modelo assim ↗</button></div></div>')
+ $('iframe').src=url
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.group!==undefined)filterGroup(+d.group);if(d.q!==undefined)quote(d.q);if(d.demo!==undefined)demo(+d.demo)})
